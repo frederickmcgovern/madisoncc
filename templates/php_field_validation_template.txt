@@ -1,0 +1,111 @@
+/* Examples to be used in php validation checks */
+
+// General cant be null check
+if (empty($name)) {
+    $error_message = "Please enter a name.";
+    $okay = false;
+}
+
+// Email Checks
+if (!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $error_message = "Please enter a valid email address.";
+    $okay = false;
+}
+
+// Phone Checks
+if (!empty($phone_number) && !preg_match('/^\d{3}-\d{3}-\d{4}$/', $phone_number)) {
+    $error_message = "Please enter a valid phone number (e.g., 123-456-7890).";
+    $okay = false;
+}
+
+// Email or Phone has to be entered
+if (empty($email) && empty($phone_number)) {
+    $error_message = "Please enter at least an email or a phone number.";
+    $okay = false;
+}
+
+// URL checks
+if (!empty($url) && !filter_var($url, FILTER_VALIDATE_URL)) {
+    $error_message = "Please enter a valid URL.";
+    $okay = false;
+}
+
+// ISBN Checks
+if (empty($isbn)) {
+	$error_message = "Please enter the ISBN.";
+	$okay = false;
+} elseif (!preg_match('/^\d{10,13}$/', $isbn)) {
+	$error_message = "ISBN must be 10–13 digits only.";
+	$okay = false;
+}
+
+/*    Type Checks    */
+// Integer
+if (!empty($user_id) && !ctype_digit($user_id)) {
+    $error_message = "Invalid user ID.";
+    $okay = false;
+}
+
+// Boolean
+if (!isset($_POST['is_active']) || $_POST['is_active'] === '') {
+	$error_message = "Please select whether the article should be featured.";
+	$okay = false;
+} else {
+	$valid_values = ['1', '0'];
+	if (!in_array($_POST['is_active'], $valid_values)) {
+		$error_message = "Invalid value selected for 'Feature this article?'.";
+		$okay = false;
+	} else {
+		$is_active = (int) $_POST['is_active'];
+	}
+}
+
+// Date is just a valid date
+if (!empty($date) && !strtotime($date)) {
+    $error_message = "Please enter a valid date.";
+    $okay = false;
+}
+
+//  Date is a valid date and date range check
+if (!empty($start_date) && !empty($end_date) && strtotime($start_date) > strtotime($end_date)) {
+    $error_message = "Start date must be before or equal to end date.";
+    $okay = false;
+}
+
+if (empty($end_date)) {
+	$error_message = "Please select an end date.";
+	$okay = false;
+} elseif (strtotime($end_date) < strtotime($start_date)) {
+	$error_message = "End date must be after start date.";
+	$okay = false;
+}
+
+//  Date is a valid date and date cant be before today
+if (!empty($start_date) && strtotime($start_date) < strtotime(date('Y-m-d'))) {
+    $error_message = "Start date must be today or in the future.";
+    $okay = false;
+
+// Time
+if (!empty($time) && !preg_match('/^([01]\d|2[0-3]):([0-5]\d)$/', $time)) {
+    $error_message = "Please enter a valid time (HH:MM in 24-hour format).";
+    $okay = false;
+}
+
+// Dropdown match
+$valid_options = ['A', 'B', 'C'];
+if (!in_array($selected_value, $valid_options)) {
+    $error_message = "Please select a valid option.";
+    $okay = false;
+}
+
+// Password
+if (empty($password)) {
+	$error_message = "Please enter a password.";
+	$okay = false;
+} elseif (strlen($password) < 8) {
+	$error_message = "Password must be at least 8 characters long.";
+	$okay = false;
+}
+
+
+

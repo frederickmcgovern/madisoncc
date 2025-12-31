@@ -1,0 +1,108 @@
+<?php
+    /*
+    CREATE TABLE IF NOT EXISTS your_table_name (
+        your_primary_key INT AUTO_INCREMENT PRIMARY KEY,
+        your_column_1    VARCHAR(255),
+        your_column_2    TEXT,
+        ...
+        updated_at       TIMESTAMP NULL,
+        updated_by       INT,
+        FOREIGN KEY (updated_by) REFERENCES users(user_id)
+    );
+    */
+
+	// Include session and access control checks
+	require_once(__DIR__ . '/../includes/session_check.php');
+
+	// Initialize variables for form submission
+	$success_message = '';
+	$error_message = '';
+
+	// Form submission handling for updating event
+	// replace {update_form_name} with actual form name
+	if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['{update_form_name}'])) {
+		/*
+        // Gather POST values (Example below)
+        $id       = $_POST['{primary_key_field}'] ?? '';
+        $field1   = $_POST['{form_field_1}'] ?? '';
+        $field2   = $_POST['{form_field_2}'] ?? '';
+    */
+
+        $okay = true;
+        $user_id = $_SESSION['user_id'];
+
+		// Complete all validation checks
+		/*
+		// Example validations (customize per form)
+        if (empty($id)) {
+            $error_message = "{Primary key label} is missing.";
+            $okay = false;
+        }
+
+        if (empty($field1)) {
+            $error_message = "Please enter {field 1 name}.";
+            $okay = false;
+        }
+        */
+
+		// If all validations passed, update the event
+        if ($okay) {
+            try {
+				/* Place update statemenet below (example)
+                $sql = "UPDATE {table_name}
+                        SET column1 = ?, column2 = ?, ..., updated_at = CURRENT_TIMESTAMP, updated_by = ?
+                        WHERE {primary_key_field} = ?";
+				*/
+				
+                $stmt = $dbc->prepare($sql);
+				
+				/* Bind statement (example
+				$stmt->bind_param("ssii", $column1, $column2, $user_id, $primary_key_field);
+				*/
+
+                $stmt->execute();
+
+                if ($stmt->affected_rows > 0) {
+				    /* Update {table_name} with actual table name */
+                    $success_message = "{table_name} updated successfully!";
+                } else {
+					/* Update {primary_key} with actual primary_key */
+                    $error_message = "No changes made or {primary_key} not found.";
+                }
+
+                $stmt->close();
+            } catch (mysqli_sql_exception $e) {
+                $success_message = '';
+                if (str_contains($e->getMessage(), 'Duplicate entry')) {
+                    $error_message = "A record with the same key values already exists."; //Change message
+                } else {
+                    $error_message = "An unexpected error occurred: " . htmlspecialchars($e->getMessage());
+                }
+			}
+			$dbc->close();
+		}
+	} else {
+		$error_message = "Invalid request.";
+	}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Result</title>
+    <link rel="stylesheet" href="/madisoncc/styles/style.css">
+</head>
+<body>
+    <div class="result-container">
+        <h1 class="form-title">Update Result</h1>
+
+        <?php require_once(__DIR__ . '/../includes/display_message.php'); ?>
+
+        <div class="button-row">
+			 /* Update {table_name} with actual table name */
+            <a href="../forms/update/{form_file_name}.php" class="button-link">Update Another {table_name}</a>
+            <a href="../view/form_selectors/update_selector.php" class="button-link">Return to Update Selector</a>
+        </div>
+    </div>
+</body>
+</html>

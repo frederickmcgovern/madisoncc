@@ -1,0 +1,77 @@
+		<!-- Text sample -->
+		<div>
+			<label for="name">Full Name:</label>
+			<input id="name" name="name" required="required" type="text" value="<?= htmlspecialchars($name) ?>"/>
+		</div>
+
+		<!-- Email sample -->
+		<div>
+			<label for="email">Email Address:</label>
+			<input id="email" name="email" required="required" type="email" value="<?= htmlspecialchars($email) ?>"/>
+		</div>
+
+		<!-- Phone sample -->
+		<div>
+			<label for="phone_number">Phone Number (include dashes):</label>
+			<input id="phone_number" name="phone_number" type="tel" pattern="^\d{3}-\d{3}-\d{4}$" placeholder="123-456-7890" value="<?= htmlspecialchars($phone_number) ?>"/>
+		</div>
+
+		<!-- Date sample -->
+		<div>
+			<label for="date">Start Date:</label>
+			<input id="date" name="date" required="required" type="date" value="<?= htmlspecialchars($date) ?>"/>
+		</div>
+
+		<!-- Time sample -->
+		<div>
+			<label for="time">Time:</label>
+			<input id="time" name="time" required="required" type="time" value="<?= htmlspecialchars($time) ?>"/>
+		</div>
+
+		<!-- Password sample -->
+		<div>
+			<label for="password">Password:</label>
+			<input id="password" name="password" required="required" type="password"/>
+		</div>
+
+		<!-- Boolean sample -->
+        <div>
+            <label for="is_active">Active Recommendation?</label>
+            <select id="is_active" name="is_active" required="required">
+                <option value="">-- Select --</option>
+                <option value="1" <?= $is_active === 1 ? 'selected' : '' ?>>Yes</option>
+                <option value="0" <?= $is_active === 0 ? 'selected' : '' ?>>No</option>
+            </select>
+        </div>
+		
+		<!-- Dropdown sample (short list)-->
+		<div>
+			<label for="preferred_contact_method">Preferred Contact Method:</label>
+			<select id="preferred_contact_method" name="preferred_contact_method" required="required">
+				<option value="">-- Select Contact Method --</option>
+				<option value="Phone" <?= $preferred_contact_method == "Phone" ? 'selected' : '' ?>>Phone</option>
+				<option value="Email" <?= $preferred_contact_method == "Email" ? 'selected' : '' ?>>Email</option>
+				<option value="Text" <?= $preferred_contact_method == "Text" ? 'selected' : '' ?>>Text</option>
+			</select>
+		</div>
+		
+		<!-- Dropdown sample (long list)-->
+		<div>
+            <label for="resource_id">Select Resource:</label>
+            <select id="resource_id" name="resource_id" required="required">
+                <option value="">-- Select a Resource --</option>
+                <?php while ($resource = $resource_result->fetch_assoc()): ?>
+                    <option value="<?= $resource['resource_id'] ?>" <?= $resource_id == $resource['resource_id'] ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($resource['resource_name']) ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div
+		
+		
+		
+		<!-- textarea sample -->
+		<div>
+			<label for="comments">Comments:</label><br/>
+			<textarea id="comments" name="comments" rows="4" cols="50"><?= htmlspecialchars($comments) ?></textarea>
+		</div>

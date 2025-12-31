@@ -1,0 +1,107 @@
+/*****************************************************  How to Use  *****************************************************************************
+** Replace variables below with VALUES using seach and replace and follow comments in the following form <!-- actions to do -->                **
+** Remove those comments prior to moving to prod.                                                                                              **
+**  Variables                                                                                                                                  **
+** {primary_key} of table ie user_id                                                                                                           **
+** {stmt) insert statement ie "INSERT INTO book_recommendations (title, author, isbn, reason, is_active, created_by) VALUES (?, ?, ?, ?, ?, ?)"**
+** (param_type} ie "ssssii"                                                                                                                    **
+** {variable_list} ie $title, $author, $isbn, $reason, $is_active, $user_id                                                                    **
+** {rec_name} ie book recommendation                                                                                                           **
+** {rec_name_cap} ie Book Recommendation                                                                                                       **
+*************************************************************************************************************************************************
+<?php
+	// Include session and access control checks
+	require_once(__DIR__ . '/../../includes/session_check.php');
+	
+	// Initialize variables for form submission
+	$success_message = '';
+	$error_message = '';
+	
+	<!-- Start list of variables in table -->
+	<!-- Example -->
+	$title = $_POST['title'] ?? '';
+	$author = $_POST['author'] ?? '';
+	<!-- End list of variables in table -->
+
+	// Form submission handling
+	if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+		$okay = true;
+		${primary_key} = $_SESSION['{primary_key}'];
+
+		// Complete all validation checks
+		<!-- Start list of validation checks. See file php_field_validation_template.txt -->
+		
+		<!-- Example -->
+		if (empty($title)) {
+			$error_message = "Please enter the book title.";
+			$okay = false;
+		}
+		<!-- End list of validation checks. -->
+
+		// If all validations passed, we can then insert the recommendation
+		if ($okay) {
+			// Use try catch logic to handle errors or catch duplicate entries
+			try {
+				$sql = {stmt);
+
+				$stmt = $dbc->prepare($sql);
+				$stmt->bind_param((param_type}, {variable_list});
+
+				$stmt->execute(); // Execute the statement
+
+				// Check if the insert actually affected any rows
+				if ($stmt->affected_rows > 0) {
+					$success_message = "New record submitted successfully!";
+					// Clear the form fields on success
+					<!-- Start list of variables in table -->
+					<!-- Example -->
+					$title = '';
+					$author = '';
+					<!-- End list of variables in table -->
+				} else {
+					$error_message = "Failed to insert the record into {rec_name}.";
+				}
+
+				$stmt->close();
+			} catch (mysqli_sql_exception $e) {
+				$success_message = ''; // Clear success message in case it was set
+				if (str_contains($e->getMessage(), 'Duplicate entry')) {
+					$error_message = "The {rec_name} already exists.";
+				} else {
+					$error_message = "An unexpected error occurred: " . htmlspecialchars($e->getMessage());
+				}
+			}
+		}
+		$dbc->close();
+	}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{rec_name_cap}</title>
+    <link rel="stylesheet" href="/madisoncc/styles/style.css">
+	<script src="/madisoncc/javascript/validation.js"></script>
+</head>
+<body>
+	<form action="" method="post" class="view-form" onsubmit="return validateBookRecommendation(this)">
+
+        <h1 class="form-title">Insert {rec_name_cap}</h1>
+		
+		<!-- Start list of validation checks. See file html_field_validation_template.txt -->
+		<!-- Example -->
+		<div>
+			<label for="name">Full Name:</label>
+			<input id="name" name="name" required="required" type="text" value="<?= htmlspecialchars($name) ?>"/>
+		</div>
+		<!-- End list of validation checks. -->
+
+		<?php require_once(__DIR__ . '/../../includes/display_message.php'); ?>
+
+		<div class="button-row">
+			<button type="submit" class="button-link">Submit</button>
+			<a href="../../view/form_selectors/insert_selector.php" class="button-link">Return to Insert Menu</a>
+		</div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,244 @@
+madisoncc/
+├── .htaccess
+├── FullTree.txt
+├── README.md
+├── index.php
+├── login_index.php
+├── site_map.php
+
+├── config/
+│   └── DB_Connection.php
+
+├── controller/
+│   └── loginController.php
+
+├── display/
+│   ├── main_events.php
+│   └── main_featured_articles.php
+
+├── forms/
+│   ├── insert/
+│   │   ├── insert_book_recommendation.php
+│   │   ├── insert_contact.php
+│   │   ├── insert_education_info_request.php
+│   │   ├── insert_event.php
+│   │   ├── insert_featured_article.php
+│   │   ├── insert_library_card_request.php
+│   │   ├── insert_library_catalog.php
+│   │   ├── insert_notice.php
+│   │   ├── insert_resource.php
+│   │   ├── insert_role.php
+│   │   ├── insert_user.php
+│   │   ├── insert_user_resource.php
+│   │   ├── insert_user_role.php
+│   │   └── insert_volunteer.php
+│   ├── public/
+│   │   └── volunteer.php
+│   └── update/
+│       ├── update_book_recommendation.php
+│       ├── update_contact.php
+│       ├── update_education_info_request.php
+│       ├── update_event.php
+│       ├── update_featured_article.php
+│       ├── update_library_card_request.php
+│       ├── update_library_catalog.php
+│       ├── update_notice.php
+│       ├── update_password.php
+│       ├── update_password_admin.php
+│       ├── update_resource.php
+│       ├── update_role.php
+│       ├── update_user.php
+│       ├── update_user_resource.php
+│       ├── update_user_role.php
+│       └── update_volunteer.php
+
+├── handlers/
+│   ├── handle_update_book_recommendation.php
+│   ├── handle_update_contact.php
+│   ├── handle_update_education_info_request.php
+│   ├── handle_update_event.php
+│   ├── handle_update_featured_article.php
+│   ├── handle_update_library_card_request.php
+│   ├── handle_update_library_catalog.php
+│   ├── handle_update_notice.php
+│   ├── handle_update_resource.php
+│   ├── handle_update_role.php
+│   ├── handle_update_user.php
+│   ├── handle_update_user_resource.php
+│   ├── handle_update_user_role.php
+│   ├── handle_update_volunteers.php
+│   └── handle_view_data.php
+
+├── images/
+│   ├── education/
+│   │   ├── edu2.jpeg
+│   │   ├── edu3.jpeg
+│   │   ├── edu4.jpeg
+│   │   ├── edu5.jpeg
+│   │   ├── edu6.jpeg
+│   │   ├── edu7.jpeg
+│   │   ├── edu8.jpeg
+│   │   ├── edu9.jpeg
+│   │   ├── education.jpg
+│   │   └── MadisonSDLogo.png
+│   ├── home/
+│   │   ├── facebook_icon.png
+│   │   ├── Instagram_icon.png
+│   │   └── carousel/
+│   │       ├── image1.jpg
+│   │       ├── image2.jpg
+│   │       ├── image3.jpg
+│   │       ├── image4.jpg
+│   │       ├── image5.jpg
+│   │       ├── image6.jpg
+│   │       ├── image7.jpg
+│   │       ├── image8.jpg
+│   │       ├── image9.jpg
+│   │       └── image10.jpg
+│   ├── humanitarian/
+│   │   ├── blood1.jpg
+│   │   ├── blood2.jpg
+│   │   ├── blood3.jpg
+│   │   ├── blood4.png
+│   │   ├── food1.jpg
+│   │   ├── food2.png
+│   │   ├── food3.jpg
+│   │   ├── humanitarian-group.jpg
+│   │   ├── madisonLogo.png
+│   │   ├── volunteer1.jpg
+│   │   ├── volunteer2.png
+│   │   └── volunteer3.jpg
+│   ├── library/
+│   │   ├── BookClub.jpeg
+│   │   ├── libraryABC.jpeg
+│   │   ├── libraryBoard.jpeg
+│   │   ├── libraryDRR.jpeg
+│   │   ├── libraryEBC.jpeg
+│   │   └── notBooks.jpeg
+│   └── shared/
+│       ├── libraryLogo.jpg
+│       ├── MadisonLibraryLogo.png
+│       ├── madisonLogo.png
+│       ├── MadisonSDCommunityCenter.jpg
+│       └── MadisonSDLogo.png
+
+├── includes/
+│   ├── display_message.php
+│   ├── display_message_close_library.php
+│   ├── footer.php
+│   ├── functions.php
+│   ├── header.php
+│   ├── session_check.php
+│   ├── submit_close_footer.php
+│   └── submit_close_footer_library.php
+
+├── javascript/
+│   └── validation.js
+
+├── model/
+│   └── DBModel.php
+
+├── modules/
+│   ├── education/
+│   │   ├── Education.php
+│   │   └── forms/
+│   │       └── EdHandler.php
+│   ├── humanitarian/
+│   │   ├── HumanitarianPage.php
+│   │   └── display/
+│   │       └── humanitarian_event.php
+│   └── library/
+│       ├── library-home.php
+│       ├── display/
+│       │   ├── library_book_clubs.php
+│       │   ├── library_book_mobile.php
+│       │   └── library_catalog_version3.php
+│       └── forms/
+│           ├── library_card_request.php
+│           └── library_catalog_search.php
+
+├── raw/
+│   ├── education/
+│   │   ├── EducationPages3.zip
+│   │   └── edupics2.zip
+│   ├── humanitarian/
+│   │   ├── humanitarian.zip
+│   │   └── humanitarian-pics.zip
+│   └── library/
+│       ├── library4.zip
+│       └── library-pics.zip
+
+├── setup/
+│   ├── DB_Setup.php
+│   ├── create_tables.sql
+│   ├── create_views.sql
+│   └── initial_data_loads.sql
+
+├── sql/
+│   ├── tables/
+│   │   ├── book_recommendations.sql
+│   │   ├── contacts.sql
+│   │   ├── education.sql
+│   │   ├── events.sql
+│   │   ├── featured_articles.sql
+│   │   ├── library_card_requests.sql
+│   │   ├── library_catalog.sql
+│   │   ├── notices.sql
+│   │   ├── resources.sql
+│   │   ├── roles.sql
+│   │   ├── user_resources.sql
+│   │   ├── user_roles.sql
+│   │   ├── users.sql
+│   │   └── volunteers.sql
+│   └── views/
+│       ├── view_active_book_recommendations.sql
+│       ├── view_active_events.sql
+│       ├── view_active_featured_articles.sql
+│       ├── view_active_library_card_requests.sql
+│       ├── view_active_notices.sql
+│       ├── view_active_volunteers.sql
+│       ├── view_book_recommendations_summary.sql
+│       ├── view_contacts_summary.sql
+│       ├── view_education_info_request_summary.sql
+│       ├── view_events_homepage.sql
+│       ├── view_events_summary.sql
+│       ├── view_featured_articles_homepage.sql
+│       ├── view_featured_articles_summary.sql
+│       ├── view_library_card_requests_summary.sql
+│       ├── view_library_catalog_summary.sql
+│       ├── view_notices_homepage.sql
+│       ├── view_notices_summary.sql
+│       ├── view_resources_summary.sql
+│       ├── view_roles_summary.sql
+│       ├── view_user_with_resource.sql
+│       ├── view_user_with_role.sql
+│       ├── view_users_summary.sql
+│       ├── view_volunteers_summary.sql
+│       ├── view_events_blood_donation.sql
+│       ├── view_events_bookmobile.sql
+│       └── view_events_library.sql
+
+├── styles/
+│   └── style.css
+
+├── templates/
+│   ├── handle_update_template.txt
+│   ├── html_field_validation_template.txt
+│   ├── insert_templates.txt
+│   ├── php_field_validation_template.txt
+│   ├── public_view_display_template.txt
+│   └── update_template.txt
+
+├── uploads/
+│   └── [form uploads]
+
+├── view/
+│   ├── access/
+│   │   └── upload_sql.php
+│   ├── auth/
+│   │   ├── afterLogin.php
+│   │   └── login.php
+│   └── form_selectors/
+│       ├── insert_selector.php
+│       ├── update_selector.php
+│       └── view_selector.php
